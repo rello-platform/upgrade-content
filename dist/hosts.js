@@ -1,3 +1,4 @@
+import { PLATFORM_BRAND } from "@rello-platform/slugs";
 // MOVED from Rello src/lib/spoke-branding.ts:28-31 + the `host` field of each entry
 // (:36, :44, :52, :60, :68, :76, :84, :92) @ 8114c16d7. Comment word for word:
 //
@@ -6,7 +7,7 @@
 // slug spellings aren't a guide (marketintel.app, with no hyphen, is a stranger's
 // site). spoke-branding.test.ts pins each host to production's row.
 //
-// Added: `rello` = hellorello.app, the Rello app's own host (Rello CLAUDE.md infra
+// Added: `rello` = the Rello app's own host (Rello CLAUDE.md infra
 // facts; `successUrl` in Rello src/app/api/public/checkout/route.ts:246 @ 8114c16d7).
 //
 // Bare hostnames only: no scheme, no path, no trailing dot. Consumers build URLs.
@@ -19,7 +20,8 @@ export const APP_PUBLIC_HOSTS = {
     "harvest-home": "harvesthome.app",
     "pathfinder-pro": "pathfinder-pro.app",
     "newsletter-studio": "newsletterstudio.app",
-    rello: "hellorello.app",
+    // v0.16.0 (RALLYROO U16): the hub's public host, read from PLATFORM_BRAND (was "hellorello.app").
+    rello: PLATFORM_BRAND.domain,
 };
 /**
  * The public Rello site's host (RELLO FRONT DOOR). `null` until Kelly answers that

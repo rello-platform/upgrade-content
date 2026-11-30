@@ -2,6 +2,11 @@
 
 Earlier versions (v0.1.0 to v0.9.0) are described in the README's "Known nulls and choices" section and in each tag's commit.
 
+## v0.16.0 (hub host)
+
+- **`APP_PUBLIC_HOSTS.rello` is `"hellorallyroo.com"`** (was `"hellorello.app"`; PLATFORM-RENAME-RALLYROO U16), read from `PLATFORM_BRAND.domain` in `@rello-platform/slugs` so the host is not typed here. Type: `readonly rello: "hellorallyroo.com"` (was `"hellorello.app"`). Every consumer that renders `https://${APP_PUBLIC_HOSTS.rello}/...` as a link hands out the new host after it bumps to this version.
+- No other export, key, source or type changes. Not tagged here: the tag and publish are the KA's after audit.
+
 ## v0.15.0 (copy: platform name)
 
 - **The visible platform name reads `PLATFORM_BRAND.name`** (PLATFORM-RENAME-RALLYROO Phase 3; RALLYROO audit RA-51): `UPGRADE_CONTENT.rello.displayName.text` is "Rallyroo" (was "Rello") and `UPGRADE_CONTENT.rello.explainer.title.text` is "The Rallyroo Ecosystem" (was "The Rello Ecosystem"). These were the only 2 of the package's 124 display strings (44 in `UPGRADE_CONTENT`, 80 in the PathfinderPro copy) that named the platform.
