@@ -1,3 +1,4 @@
+import { PLATFORM_BRAND } from "@rello-platform/slugs";
 import { GROWTH_PRODUCTS, type GrowthProductSlug } from "./products.js";
 
 /** The eight apps sold on their own (`kind: "standalone"` in the product map). */
@@ -21,7 +22,7 @@ export type HostedProductSlug = StandaloneProductSlug | BundleProductSlug;
 // slug spellings aren't a guide (marketintel.app, with no hyphen, is a stranger's
 // site). spoke-branding.test.ts pins each host to production's row.
 //
-// Added: `rello` = hellorello.app, the Rello app's own host (Rello CLAUDE.md infra
+// Added: `rello` = the Rello app's own host (Rello CLAUDE.md infra
 // facts; `successUrl` in Rello src/app/api/public/checkout/route.ts:246 @ 8114c16d7).
 //
 // Bare hostnames only: no scheme, no path, no trailing dot. Consumers build URLs.
@@ -34,7 +35,8 @@ export const APP_PUBLIC_HOSTS = {
   "harvest-home": "harvesthome.app",
   "pathfinder-pro": "pathfinder-pro.app",
   "newsletter-studio": "newsletterstudio.app",
-  rello: "hellorello.app",
+  // v0.16.0 (RALLYROO U16): the hub's public host, read from PLATFORM_BRAND (was "hellorello.app").
+  rello: PLATFORM_BRAND.domain,
 } as const satisfies Record<HostedProductSlug, string>;
 
 /**

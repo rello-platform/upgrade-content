@@ -18,7 +18,7 @@ export declare const APP_PUBLIC_HOSTS: {
     readonly "harvest-home": "harvesthome.app";
     readonly "pathfinder-pro": "pathfinder-pro.app";
     readonly "newsletter-studio": "newsletterstudio.app";
-    readonly rello: "hellorello.app";
+    readonly rello: "hellorallyroo.com";
 };
 /**
  * The public Rello site's host (RELLO FRONT DOOR). `null` until Kelly answers that

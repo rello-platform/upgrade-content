@@ -52,7 +52,7 @@ const slugs = [...APP_SLUGS].sort();
 assert.deepEqual(Object.keys(m.GROWTH_PRODUCTS).sort(), slugs, "GROWTH_PRODUCTS keys != APP_SLUGS");
 assert.equal(m.RELLO_APP_SLUG, "rello");
 assert.equal(Object.keys(m.APP_PUBLIC_HOSTS).length, 9, "APP_PUBLIC_HOSTS should have 9 entries");
-assert.equal(m.APP_PUBLIC_HOSTS.rello, "hellorello.app");
+assert.equal(m.APP_PUBLIC_HOSTS.rello, "hellorallyroo.com", "APP_PUBLIC_HOSTS.rello must be the new hub host");
 assert.equal(m.RELLO_SITE_HOST, null);
 assert.deepEqual(Object.keys(m.UPGRADE_CONTENT).sort(), slugs, "UPGRADE_CONTENT keys != APP_SLUGS");
 assert.equal(typeof m.UPGRADE_CONTENT.rello.displayName.text, "string");
