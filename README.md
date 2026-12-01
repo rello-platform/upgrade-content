@@ -25,6 +25,7 @@ ES module only: `"type": "module"`, with `"exports"` → `./dist/index.js` (type
 | `PFP_FEATURES`, `PFP_LOCKED_FEATURE_SLUGS`, `LockedFeatureSlug`, `PfpFeatureCopy` (v0.10.0) | PathfinderPro's 14 locked features (MAP-LAND-EXPAND §1.3): `name`, `value` (one sentence) and `learnMore` (null for every slug until its `/features/<slug>` page is live). | PathfinderPro's lock banners and locked pages (PFP GATEWAY land-and-expand). |
 | `PFP_LOCK_COPY`, `KELLY_D60` (v0.10.0) | Every string PathfinderPro's lock UI shows: the banner frame, buttons, tags, menu group labels and the preview hint. `{feature}` in a template is filled with `PFP_FEATURES[slug].name.text`. | Same. |
 | `PFP_HOME_COPY` (v0.12.0) | PathfinderPro's gateway Home words: the card row's name, the setup card's "steps done" and "See all steps →", the rates card's title and link, the Check Your Rate card's lines, Recent Calls' two empty states and its chips. No count, time or hole. | PathfinderPro's gateway Home (PFP GATEWAY LE-5). |
+| `PFP_LOCK_COPY.buttons.startCheckYourRateTrial`, `KELLY_W14` (v0.17.0) | Check Your Rate's button for a buyer who has never had the add-on: "Start your free 14-day trial". `addCheckYourRate` ("Add Check Your Rate") is unchanged, for a buyer who has had it. Show one or the other. | PathfinderPro's Check Your Rate lock page (PFP GATEWAY W14). |
 | `PFP_DEMO_COPY` (v0.14.0) | PathfinderPro's public demo word: `label` = "Demo", shown on every demo page and in the demo's officer and identity slots. | PathfinderPro's public `/demo` (PFP GATEWAY DEMO-1). |
 | `PFP_SETUP_COPY`, `PFP_SETUP_STEP_IDS`, `PfpSetupStepId`, `PfpSetupStepCopy` (v0.11.0) | PathfinderPro's Get set up card: the title, per step the `where` and `rule` ("Checks off when …") lines, a `label` for the two steps PathfinderPro has no title for (`test-quote`, `email-signature`), and the footer sentences. Keyed by the step ids of PathfinderPro's setup-progress read. | PathfinderPro's Get Started page (PFP GATEWAY LE-4b). |
 
@@ -87,6 +88,14 @@ Source: Kelly 261120, ruling K-901 (`KELLY_DEMO`): "We can simply say demo and w
 
 - One word only. The demo shows no name, NMLS, phone, email, company or lender name; those slots render "Demo" or nothing.
 - v0.13.0 is X2d (#14). v0.14.0 was X2e's (#13, closed unmerged), so it is free.
+
+## PathfinderPro Check Your Rate trial button (v0.17.0)
+
+Source: Kelly's PFP walk 261130, item W14, ask K-1821 (`KELLY_W14`): "on check your rate, the button should be start your free 14-day trial with a message …". The walk doc (`BUILD-|-WORKSTREAM/PFP-GATEWAY/WALK-PFP-KELLY-261130.md`, sha256 `7d7ef449467cc6ea…`) records the button text as **"Start your free 14-day trial"**. Frozen copy: `test-fixtures/pfp-w14-approved.json`, holding Kelly's words and the button line; the text is the quoted button text, and differs from Kelly's spoken words only by its first capital.
+
+- A new key, `buttons.startCheckYourRateTrial`, beside `buttons.addCheckYourRate`, which keeps "Add Check Your Rate" for a buyer whose trial was used. The name joins the verb of `startTrial` to the feature of `addCheckYourRate`.
+- The walk doc changes as items close. The test reads it when it is on this machine and requires both lines to still be there once each.
+- Only the button. The message under it (the day-13 email, billing if it is left on) is PathfinderPro's.
 
 ## Platform name (v0.15.0)
 
