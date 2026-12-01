@@ -36,7 +36,7 @@ const RUNTIME_EXPORTS = [
   "KELLY_D60", "PFP_FEATURES", "PFP_LOCKED_FEATURE_SLUGS", "PFP_LOCK_COPY",
   "PFP_SETUP_COPY", "PFP_SETUP_STEP_IDS", "PFP_HOME_COPY",
   "KELLY_DEMO", "PFP_DEMO_COPY",
-  "KELLY_W14", "KELLY_K1848",
+  "KELLY_W14", "KELLY_K1848", "KELLY_K1951",
   "sourceForm",
 ];
 
@@ -82,6 +82,11 @@ assert.equal(m.PFP_LOCK_COPY.banner.addOnToPlan.text, "{feature} is an add-on to
 assert.equal(m.PFP_LOCK_COPY.banner.addOnToPlan.source, m.KELLY_K1848);
 assert.equal(m.sourceForm(m.KELLY_K1848), "kelly");
 assert.equal(m.PFP_LOCK_COPY.banner.addOn.text, "{feature} is an add-on to your Rates plan.");
+// v0.19.0 (K-1951): the add-on sentence with no plan named; addOn and addOnToPlan are unchanged.
+assert.equal(m.PFP_LOCK_COPY.banner.addOnNoPlan.text, "{feature} is an add-on.");
+assert.equal(m.PFP_LOCK_COPY.banner.addOnNoPlan.source, m.KELLY_K1951);
+assert.equal(m.sourceForm(m.KELLY_K1951), "kelly");
+assert.equal(m.PFP_LOCK_COPY.banner.addOnToPlan.text, "{feature} is an add-on to your {plan} plan.");
 assert.equal(typeof m.shippedUpgradePaths, "function");
 assert.deepEqual(m.shippedUpgradePaths(["the-oven"]), []);
 assert.deepEqual(m.shippedUpgradePaths(["home-ready"]), ["home-ready"]);
@@ -111,7 +116,7 @@ import {
   type BundleProductSlug, type HostedProductSlug, type UpgradeContentEntry, type SourcedText,
   type ExplainerPoints, type PeerStory, type CopyRule,
   PFP_SETUP_COPY, PFP_SETUP_STEP_IDS, type PfpSetupStepId, type PfpSetupStepCopy, PFP_HOME_COPY,
-  PFP_LOCK_COPY, KELLY_W14, KELLY_K1848,
+  PFP_LOCK_COPY, KELLY_W14, KELLY_K1848, KELLY_K1951,
 } from "${PKG}";
 
 const kind: ProductKind = GROWTH_PRODUCTS["home-ready"].kind;
@@ -140,6 +145,8 @@ const trialButton: SourcedText = PFP_LOCK_COPY.buttons.startCheckYourRateTrial;
 const trialSource: string = KELLY_W14;
 const planSentence: SourcedText = PFP_LOCK_COPY.banner.addOnToPlan;
 const planSource: string = KELLY_K1848;
+const noPlanSentence: SourcedText = PFP_LOCK_COPY.banner.addOnNoPlan;
+const noPlanSource: string = KELLY_K1951;
 // The types are real, not \`any\`: each of these must be a compile error.
 // @ts-expect-error not a product slug
 UPGRADE_CONTENT["not-an-app"];

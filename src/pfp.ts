@@ -39,6 +39,15 @@ export const KELLY_W14 =
 export const KELLY_K1848 =
   "kelly: K-1848 · BUILD-|-WORKSTREAM/PFP-GATEWAY/mockup/land-expand/pfp-land-expand-261119.html · sha256 31a8b00489d56ae6";
 
+/**
+ * K-1951 (PFP GATEWAY KA 1147; rulings K-1924 and K-1951) — A KA RULING, NOT KELLY'S WORDS: a lock line never names a
+ * plan the buyer doesn't have. Kelly's D60 add-on sentence with its plan words (" to your Rates plan") removed; no word is
+ * typed. The source cites the D60 mockup (the sentence's own source, same path and hash) under the ruling's id, the
+ * K-1848 form; the ruling's sentence is kept word for word in test-fixtures/pfp-k1951-no-plan.json.
+ */
+export const KELLY_K1951 =
+  "kelly: K-1951 · BUILD-|-WORKSTREAM/PFP-GATEWAY/mockup/land-expand/pfp-land-expand-261119.html · sha256 31a8b00489d56ae6";
+
 // Shipped sources: the PathfinderPro repo at origin/main 23cb4758.
 const P = "@ 23cb4758";
 const DASH = "PathfinderPro src/app/(dashboard)/dashboard";
@@ -164,6 +173,11 @@ export const PFP_LOCK_COPY = {
      * from its shipped plan labels ("Rates" / "Signature"); a plan with no word keeps addOn. Filled with "Rates" it is addOn.
      */
     addOnToPlan: { text: "{feature} is an add-on to your {plan} plan.", source: KELLY_K1848 },
+    /**
+     * K-1951 (v0.19.0): addOn with no plan named, for a buyer whose plan has no word (PathfinderPro's gateway-cyr). A lock
+     * line never names a plan the buyer doesn't have.
+     */
+    addOnNoPlan: { text: "{feature} is an add-on.", source: KELLY_K1951 },
     rates: kelly("{feature} comes with PathfinderPro Rates."),
     /** Follows the value sentence when a preview is shown under the banner. */
     previewNote: kelly("Below is a preview."),
