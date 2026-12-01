@@ -36,6 +36,7 @@ const RUNTIME_EXPORTS = [
   "KELLY_D60", "PFP_FEATURES", "PFP_LOCKED_FEATURE_SLUGS", "PFP_LOCK_COPY",
   "PFP_SETUP_COPY", "PFP_SETUP_STEP_IDS", "PFP_HOME_COPY",
   "KELLY_DEMO", "PFP_DEMO_COPY",
+  "KELLY_W14",
   "sourceForm",
 ];
 
@@ -71,6 +72,11 @@ assert.deepEqual(Object.keys(m.PFP_SETUP_COPY.steps), [...m.PFP_SETUP_STEP_IDS])
 assert.equal(m.PFP_SETUP_COPY.title.source, m.KELLY_D60);
 assert.equal(m.PFP_SETUP_COPY.steps.identity.rule, null);
 assert.equal(m.PFP_HOME_COPY.rates.title.source, m.KELLY_D60);
+// v0.17.0 (W14): the trial button is its own key; addCheckYourRate is unchanged.
+assert.equal(m.PFP_LOCK_COPY.buttons.startCheckYourRateTrial.text, "Start your free 14-day trial");
+assert.equal(m.PFP_LOCK_COPY.buttons.startCheckYourRateTrial.source, m.KELLY_W14);
+assert.equal(m.sourceForm(m.KELLY_W14), "kelly");
+assert.equal(m.PFP_LOCK_COPY.buttons.addCheckYourRate.text, "Add Check Your Rate");
 assert.equal(typeof m.shippedUpgradePaths, "function");
 assert.deepEqual(m.shippedUpgradePaths(["the-oven"]), []);
 assert.deepEqual(m.shippedUpgradePaths(["home-ready"]), ["home-ready"]);
@@ -100,6 +106,7 @@ import {
   type BundleProductSlug, type HostedProductSlug, type UpgradeContentEntry, type SourcedText,
   type ExplainerPoints, type PeerStory, type CopyRule,
   PFP_SETUP_COPY, PFP_SETUP_STEP_IDS, type PfpSetupStepId, type PfpSetupStepCopy, PFP_HOME_COPY,
+  PFP_LOCK_COPY, KELLY_W14,
 } from "${PKG}";
 
 const kind: ProductKind = GROWTH_PRODUCTS["home-ready"].kind;
@@ -124,6 +131,8 @@ const stepId: PfpSetupStepId = PFP_SETUP_STEP_IDS[0];
 const stepCopy: PfpSetupStepCopy = PFP_SETUP_COPY.steps[stepId];
 const setupTitle: SourcedText = PFP_SETUP_COPY.title;
 const homeChip: SourcedText = PFP_HOME_COPY.recentCalls.chips.new;
+const trialButton: SourcedText = PFP_LOCK_COPY.buttons.startCheckYourRateTrial;
+const trialSource: string = KELLY_W14;
 // The types are real, not \`any\`: each of these must be a compile error.
 // @ts-expect-error not a product slug
 UPGRADE_CONTENT["not-an-app"];

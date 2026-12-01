@@ -7,6 +7,7 @@ import { join } from "node:path";
 import {
   KELLY_D60,
   KELLY_DEMO,
+  KELLY_W14,
   PFP_DEMO_COPY,
   PFP_FEATURES,
   PFP_HOME_COPY,
@@ -74,14 +75,18 @@ test("PFP features: exactly the map's 14 locked slugs (§1.3), each with a name 
   }
 });
 
-test("every PFP string has exactly one source, shipped or kelly; every kelly source is D60's", () => {
+/** The one PFP string whose Kelly source is the 261130 walk (W14, v0.17.0), not the D60 mockup. */
+const W14_KEY = "PFP_LOCK_COPY.buttons.startCheckYourRateTrial";
+
+test("every PFP string has exactly one source, shipped or kelly; every kelly source is D60's, but the one W14 button", () => {
   const texts = pfpTexts();
-  assert.equal(texts.length, 79); // 14 names + 14 values + 18 lock-UI (v0.13.0 adds 1) + 19 Get set up (v0.11.0) + 14 Home (v0.12.0)
+  // 14 names + 14 values + 19 lock-UI (v0.13.0 adds 1, v0.17.0 adds 1) + 19 Get set up (v0.11.0) + 14 Home (v0.12.0)
+  assert.equal(texts.length, 80);
   for (const { key, value } of texts) {
     assert.ok(value.text.trim().length > 0, `${key}: empty`);
     const form = sourceForm(value.source);
     assert.ok(form !== null, `${key}: no valid source ("${value.source}")`);
-    if (form === "kelly") assert.equal(value.source, KELLY_D60, key);
+    if (form === "kelly") assert.equal(value.source, key === W14_KEY ? KELLY_W14 : KELLY_D60, key);
     else assert.match(value.source, /^PathfinderPro /, `${key}: a shipped PFP string is sourced to PathfinderPro`);
   }
   // Which strings are shipped: the ten names MAP §1.4 lists. Everything else is Kelly's.
@@ -120,8 +125,13 @@ test("byte-equal to the frozen copy of the approved strings: every kelly string,
   assert.equal(FROZEN.sha256, PINNED_SHA256);
   // The source every Kelly string carries names exactly the frozen artefact: its path and the first 16 hex of its hash.
   assert.equal(KELLY_D60, `kelly: D60 · ${FROZEN.mockup.replace(/^RELLO TO BE BUILT\//, "")} · sha256 ${FROZEN.sha256.slice(0, 16)}`);
-  const kelly = pfpTexts().filter(({ value }) => sourceForm(value.source) === "kelly");
+  const kelly = pfpTexts().filter(({ value }) => sourceForm(value.source) === "kelly" && value.source === KELLY_D60);
   assert.deepEqual(kelly.map((k) => k.key).sort(), FROZEN.strings.map((s) => s.key).sort());
+  // The only Kelly string outside D60 is the W14 button, tested against its own frozen copy below.
+  assert.deepEqual(
+    pfpTexts().filter(({ value }) => sourceForm(value.source) === "kelly" && value.source !== KELLY_D60).map((k) => k.key),
+    [W14_KEY],
+  );
   const byKey = new Map(FROZEN.strings.map((s) => [s.key, s]));
   for (const { key, value } of kelly) {
     const f = byKey.get(key)!;
@@ -399,4 +409,71 @@ test("Demo: the word occurs in the unit doc's approval line (skipped when the do
   // The doc may grow after the pin. The approval line itself must still be there, once.
   assert.equal(text.split(FROZEN_DEMO.snippet).length - 1, 1, "the approval line occurs exactly once");
   if (hash !== FROZEN_DEMO.sha256) t.diagnostic(`doc changed since the pin (${hash.slice(0, 16)}); the approval line is unchanged`);
+});
+
+/**
+ * W14 (Kelly's PFP walk 261130; K-1821; Platform KA 2565): the Check Your Rate lock's primary button for a buyer who
+ * has never had the add-on. A new key beside addCheckYourRate, which stays as it is for a buyer whose trial was used.
+ * Kelly said the words aloud on the walk; the walk doc quotes him and records the button text. The frozen copy holds
+ * both lines at the walk doc's hash; the text is the quoted button text, never hand-typed.
+ */
+interface FrozenW14 {
+  doc: string;
+  sha256: string;
+  kellySaid: string;
+  snippet: string;
+  text: string;
+}
+const FROZEN_W14 = JSON.parse(
+  readFileSync(new URL("../test-fixtures/pfp-w14-approved.json", import.meta.url), "utf8"),
+) as FrozenW14;
+const W14_DOC_PATH =
+  process.env.PFP_W14_WALK_DOC ??
+  join(
+    homedir(),
+    "Library/Mobile Documents/com~apple~CloudDocs/ClearPath Utah Mortgage/Applications/~Application Docs/RELLO TO BE BUILT",
+    "BUILD-|-WORKSTREAM/PFP-GATEWAY/WALK-PFP-KELLY-261130.md",
+  );
+
+test("W14: buttons.startCheckYourRateTrial is the walk's button text, kelly-sourced to the walk doc at the frozen hash", () => {
+  const b = PFP_LOCK_COPY.buttons.startCheckYourRateTrial;
+  assert.equal(sourceForm(b.source), "kelly");
+  assert.equal(b.source, KELLY_W14);
+  assert.equal(KELLY_W14, `kelly: K-1821 · ${FROZEN_W14.doc.replace(/^RELLO TO BE BUILT\//, "")} · sha256 ${FROZEN_W14.sha256.slice(0, 16)}`);
+  assert.equal(quotedWord(FROZEN_W14.snippet), FROZEN_W14.text);
+  assert.equal(b.text, FROZEN_W14.text);
+  assert.equal(b.text, "Start your free 14-day trial");
+  // Kelly's own words hold the text, lower-cased: the button differs from what he said only by its first capital.
+  assert.ok(FROZEN_W14.kellySaid.includes(b.text.toLowerCase()), "Kelly's words hold the button text");
+  assert.equal(b.text.slice(1), b.text.toLowerCase().slice(1));
+  // The rule can fail: near forms are not the approved words.
+  for (const wrong of ["Start your free 14 day trial", "Start your 14-day free trial", "Start 14-day trial", "start your free 14-day trial", "Start Your Free 14-Day Trial", "Start your free 14-day trial."]) {
+    assert.notEqual(wrong, b.text, wrong);
+  }
+  assert.deepEqual(refusedCopy(b.text), []);
+});
+
+test("W14: addCheckYourRate is unchanged and still D60's; the two buttons are different words", () => {
+  assert.equal(PFP_LOCK_COPY.buttons.addCheckYourRate.text, "Add Check Your Rate");
+  assert.equal(PFP_LOCK_COPY.buttons.addCheckYourRate.source, KELLY_D60);
+  assert.notEqual(PFP_LOCK_COPY.buttons.startCheckYourRateTrial.text, PFP_LOCK_COPY.buttons.addCheckYourRate.text);
+  assert.deepEqual(Object.keys(PFP_LOCK_COPY.buttons), [
+    "startTrial", "addCheckYourRate", "startCheckYourRateTrial", "addRefiRadar", "addRates", "learnMore", "learnMoreLabel",
+  ]);
+});
+
+test("W14: Kelly's words and the button line each occur once in the walk doc (skipped when the doc is not readable here)", (t) => {
+  let raw: Buffer;
+  try {
+    raw = readFileSync(W14_DOC_PATH);
+  } catch {
+    t.skip("walk doc not readable on this machine");
+    return;
+  }
+  const text = raw.toString("utf8");
+  const hash = createHash("sha256").update(raw).digest("hex");
+  // The walk doc grows as items close. The two lines themselves must still be there, once each.
+  assert.equal(text.split(FROZEN_W14.kellySaid).length - 1, 1, "Kelly's words occur exactly once");
+  assert.equal(text.split(FROZEN_W14.snippet).length - 1, 1, "the button line occurs exactly once");
+  if (hash !== FROZEN_W14.sha256) t.diagnostic(`doc changed since the pin (${hash.slice(0, 16)}); both lines are unchanged`);
 });

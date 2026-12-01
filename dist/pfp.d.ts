@@ -17,6 +17,13 @@ import type { SourcedText } from "./content.js";
  */
 /** Kelly D60 (ANSWERS.md): the approved land-and-expand mockup, under iCloud RELLO TO BE BUILT, by the first 16 hex of its sha256. */
 export declare const KELLY_D60 = "kelly: D60 \u00B7 BUILD-|-WORKSTREAM/PFP-GATEWAY/mockup/land-expand/pfp-land-expand-261119.html \u00B7 sha256 31a8b00489d56ae6";
+/**
+ * Kelly 261130 (PFP walk, item W14; K-1821): the Check Your Rate lock's button for a buyer who has never had the add-on.
+ * Kelly: "on check your rate, the button should be start your free 14-day trial with a message …". The walk doc records
+ * the button text as **"Start your free 14-day trial"**. Under iCloud RELLO TO BE BUILT, by the first 16 hex of the
+ * walk doc's sha256 when the words were taken. Frozen copy: test-fixtures/pfp-w14-approved.json.
+ */
+export declare const KELLY_W14 = "kelly: K-1821 \u00B7 BUILD-|-WORKSTREAM/PFP-GATEWAY/WALK-PFP-KELLY-261130.md \u00B7 sha256 7d7ef449467cc6ea";
 /** The features PathfinderPro locks behind a plan or an add-on (MAP §1.3), in the map's order. */
 export declare const PFP_LOCKED_FEATURE_SLUGS: readonly ["call-workstation", "quick-quote", "hecm-advisor", "va-advisor", "dscr-advisor", "bank-statement-advisor", "pre-approval-letter", "events", "loan-programs", "exports", "check-your-rate", "refi-radar", "rate-widget", "email-signature"];
 export type LockedFeatureSlug = (typeof PFP_LOCKED_FEATURE_SLUGS)[number];
@@ -147,7 +154,16 @@ export declare const PFP_LOCK_COPY: {
     };
     readonly buttons: {
         readonly startTrial: SourcedText;
+        /** Check Your Rate's button for a buyer who has had the add-on before (a used trial, or a lapsed add-on). */
         readonly addCheckYourRate: SourcedText;
+        /**
+         * Check Your Rate's button for a buyer who has never had the add-on, so a free trial is open to them (W14, v0.17.0;
+         * PathfinderPro's `offer.trial`). The consumer shows this one OR addCheckYourRate, never both.
+         */
+        readonly startCheckYourRateTrial: {
+            readonly text: "Start your free 14-day trial";
+            readonly source: "kelly: K-1821 · BUILD-|-WORKSTREAM/PFP-GATEWAY/WALK-PFP-KELLY-261130.md · sha256 7d7ef449467cc6ea";
+        };
         readonly addRefiRadar: SourcedText;
         readonly addRates: SourcedText;
         readonly learnMore: SourcedText;

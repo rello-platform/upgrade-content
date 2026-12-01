@@ -2,6 +2,13 @@
 
 Earlier versions (v0.1.0 to v0.9.0) are described in the README's "Known nulls and choices" section and in each tag's commit.
 
+## v0.17.0 (additive minor: Check Your Rate trial button)
+
+- **`PFP_LOCK_COPY.buttons.startCheckYourRateTrial`**, "Start your free 14-day trial": the Check Your Rate lock page's primary button for a buyer who has never had the add-on (PFP GATEWAY W14; Kelly's walk 261130; ask K-1821). Source `KELLY_W14` (new export): the walk doc `BUILD-|-WORKSTREAM/PFP-GATEWAY/WALK-PFP-KELLY-261130.md`, sha256 `7d7ef449467cc6ea…`. Frozen copy `test-fixtures/pfp-w14-approved.json`.
+- `buttons.addCheckYourRate` is unchanged ("Add Check Your Rate", D60), for a buyer who has had the add-on before.
+- The tests' "every Kelly string is D60's" rule now names its one exception, this key. The consumer test checks both buttons and `KELLY_W14` in the installed tarball.
+- Built on v0.16.0 (#19), which is merged but not tagged: a consumer moving from v0.15.0 to v0.17.0 also gets v0.16.0's hub host (`APP_PUBLIC_HOSTS.rello` = `"hellorallyroo.com"`). Nothing renamed or removed. Not tagged here: the tag is the KA's.
+
 ## v0.16.0 (hub host)
 
 - **`APP_PUBLIC_HOSTS.rello` is `"hellorallyroo.com"`** (was `"hellorello.app"`; PLATFORM-RENAME-RALLYROO U16), read from `PLATFORM_BRAND.domain` in `@rello-platform/slugs` so the host is not typed here. Type: `readonly rello: "hellorallyroo.com"` (was `"hellorello.app"`). Every consumer that renders `https://${APP_PUBLIC_HOSTS.rello}/...` as a link hands out the new host after it bumps to this version.

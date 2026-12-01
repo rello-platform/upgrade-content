@@ -1,0 +1,9 @@
+{
+  "decision": "K-1821 (Kelly 261130, PFP walk item W14; PFP Gateway KA 1118 ask, Platform KA 2565): the Check Your Rate lock's button for a buyer who never had the add-on",
+  "doc": "RELLO TO BE BUILT/BUILD-|-WORKSTREAM/PFP-GATEWAY/WALK-PFP-KELLY-261130.md",
+  "sha256": "7d7ef449467cc6eafe79d1fb2b2d0aba70ee15833a26f9f61e81e55fd3e5832f",
+  "kellySaid": "\"on check your rate, the button should be start your free 14-day trial with a message",
+  "snippet": "Kelly's direction: **\"Start your free 14-day trial\"**",
+  "note": "Frozen at the walk doc's hash when the words were taken. `kellySaid` is Kelly's own words as the doc quotes them; `snippet` is the doc's line recording the button text; `text` is the quoted text in `snippet`, which differs from Kelly's words only by its first capital. Never edit by hand.",
+  "text": "Start your free 14-day trial"
+}
