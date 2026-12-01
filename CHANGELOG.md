@@ -2,6 +2,12 @@
 
 Earlier versions (v0.1.0 to v0.9.0) are described in the README's "Known nulls and choices" section and in each tag's commit.
 
+## v0.18.0 (additive minor: the add-on banner names the buyer's plan)
+
+- **`PFP_LOCK_COPY.banner.addOnToPlan`**, "{feature} is an add-on to your {plan} plan.": D60's `banner.addOn` with its one plan word ("Rates", wrong for a Signature buyer) turned into a `{plan}` slot (PFP GATEWAY walk W15; **KA ruling K-1848, not Kelly's words**). The consumer fills `{plan}` with the plan words PathfinderPro already shows the same buyer (`planLabelFor`: "Rates" / "Signature"); filled with "Rates" it is `addOn` byte for byte.
+- Source `KELLY_K1848` (new export): the D60 mockup's own path and hash under the ruling's id, so the existing `kelly` source form expresses "D60 + slot" without a new form. Frozen copy `test-fixtures/pfp-k1848-plan-slot.json` records the ruling, the slotted word, and the plan words' shipped source (PathfinderPro `load-guide.ts:170-174 @ 645ac3c8`).
+- `banner.addOn` is unchanged. The slot test allows `{plan}` on this one key only, exactly once. The consumer test checks the key and `KELLY_K1848` in the installed tarball. Not tagged here: the tag is the KA's.
+
 ## v0.17.0 (additive minor: Check Your Rate trial button)
 
 - **`PFP_LOCK_COPY.buttons.startCheckYourRateTrial`**, "Start your free 14-day trial": the Check Your Rate lock page's primary button for a buyer who has never had the add-on (PFP GATEWAY W14; Kelly's walk 261130; ask K-1821). Source `KELLY_W14` (new export): the walk doc `BUILD-|-WORKSTREAM/PFP-GATEWAY/WALK-PFP-KELLY-261130.md`, sha256 `7d7ef449467cc6ea…`. Frozen copy `test-fixtures/pfp-w14-approved.json`.

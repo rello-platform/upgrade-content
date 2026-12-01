@@ -23,6 +23,13 @@ export const KELLY_D60 = "kelly: D60 · BUILD-|-WORKSTREAM/PFP-GATEWAY/mockup/la
  * walk doc's sha256 when the words were taken. Frozen copy: test-fixtures/pfp-w14-approved.json.
  */
 export const KELLY_W14 = "kelly: K-1821 · BUILD-|-WORKSTREAM/PFP-GATEWAY/WALK-PFP-KELLY-261130.md · sha256 7d7ef449467cc6ea";
+/**
+ * K-1848 (PFP GATEWAY KA 1147, on a4-1148A; walk W15) — A KA RULING, NOT KELLY'S WORDS. Kelly's D60 add-on sentence with
+ * its one plan word ("Rates", wrong for a Signature buyer) turned into a `{plan}` slot; no new product word is typed. The
+ * source cites the D60 mockup (the sentence's own source, same path and hash) under the ruling's id. The consumer fills
+ * `{plan}` with the plan words PathfinderPro already shows the same buyer. Frozen: test-fixtures/pfp-k1848-plan-slot.json.
+ */
+export const KELLY_K1848 = "kelly: K-1848 · BUILD-|-WORKSTREAM/PFP-GATEWAY/mockup/land-expand/pfp-land-expand-261119.html · sha256 31a8b00489d56ae6";
 // Shipped sources: the PathfinderPro repo at origin/main 23cb4758.
 const P = "@ 23cb4758";
 const DASH = "PathfinderPro src/app/(dashboard)/dashboard";
@@ -128,6 +135,11 @@ export const PFP_LOCK_COPY = {
         /** The banner's first sentence, by what unlocks the feature (mockup `unlockCopy()` + `banner()`: `<name> <part>.`). */
         full: kelly("{feature} is part of Full PathfinderPro."),
         addOn: kelly("{feature} is an add-on to your Rates plan."),
+        /**
+         * K-1848 (v0.18.0): addOn with its plan word slotted. `{plan}` is the buyer's own plan word, filled by the consumer
+         * from its shipped plan labels ("Rates" / "Signature"); a plan with no word keeps addOn. Filled with "Rates" it is addOn.
+         */
+        addOnToPlan: { text: "{feature} is an add-on to your {plan} plan.", source: KELLY_K1848 },
         rates: kelly("{feature} comes with PathfinderPro Rates."),
         /** Follows the value sentence when a preview is shown under the banner. */
         previewNote: kelly("Below is a preview."),

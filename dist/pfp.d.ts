@@ -24,6 +24,13 @@ export declare const KELLY_D60 = "kelly: D60 \u00B7 BUILD-|-WORKSTREAM/PFP-GATEW
  * walk doc's sha256 when the words were taken. Frozen copy: test-fixtures/pfp-w14-approved.json.
  */
 export declare const KELLY_W14 = "kelly: K-1821 \u00B7 BUILD-|-WORKSTREAM/PFP-GATEWAY/WALK-PFP-KELLY-261130.md \u00B7 sha256 7d7ef449467cc6ea";
+/**
+ * K-1848 (PFP GATEWAY KA 1147, on a4-1148A; walk W15) — A KA RULING, NOT KELLY'S WORDS. Kelly's D60 add-on sentence with
+ * its one plan word ("Rates", wrong for a Signature buyer) turned into a `{plan}` slot; no new product word is typed. The
+ * source cites the D60 mockup (the sentence's own source, same path and hash) under the ruling's id. The consumer fills
+ * `{plan}` with the plan words PathfinderPro already shows the same buyer. Frozen: test-fixtures/pfp-k1848-plan-slot.json.
+ */
+export declare const KELLY_K1848 = "kelly: K-1848 \u00B7 BUILD-|-WORKSTREAM/PFP-GATEWAY/mockup/land-expand/pfp-land-expand-261119.html \u00B7 sha256 31a8b00489d56ae6";
 /** The features PathfinderPro locks behind a plan or an add-on (MAP §1.3), in the map's order. */
 export declare const PFP_LOCKED_FEATURE_SLUGS: readonly ["call-workstation", "quick-quote", "hecm-advisor", "va-advisor", "dscr-advisor", "bank-statement-advisor", "pre-approval-letter", "events", "loan-programs", "exports", "check-your-rate", "refi-radar", "rate-widget", "email-signature"];
 export type LockedFeatureSlug = (typeof PFP_LOCKED_FEATURE_SLUGS)[number];
@@ -146,6 +153,14 @@ export declare const PFP_LOCK_COPY: {
         /** The banner's first sentence, by what unlocks the feature (mockup `unlockCopy()` + `banner()`: `<name> <part>.`). */
         readonly full: SourcedText;
         readonly addOn: SourcedText;
+        /**
+         * K-1848 (v0.18.0): addOn with its plan word slotted. `{plan}` is the buyer's own plan word, filled by the consumer
+         * from its shipped plan labels ("Rates" / "Signature"); a plan with no word keeps addOn. Filled with "Rates" it is addOn.
+         */
+        readonly addOnToPlan: {
+            readonly text: "{feature} is an add-on to your {plan} plan.";
+            readonly source: "kelly: K-1848 · BUILD-|-WORKSTREAM/PFP-GATEWAY/mockup/land-expand/pfp-land-expand-261119.html · sha256 31a8b00489d56ae6";
+        };
         readonly rates: SourcedText;
         /** Follows the value sentence when a preview is shown under the banner. */
         readonly previewNote: SourcedText;

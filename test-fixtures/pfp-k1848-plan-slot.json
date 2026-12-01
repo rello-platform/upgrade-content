@@ -1,0 +1,15 @@
+{
+  "decision": "K-1848 (PFP GATEWAY KA 1147, on a4-1148A; walk item W15): the add-on banner names the buyer's own plan",
+  "ruling": "A KA RULING, NOT KELLY'S WORDS. The sentence is Kelly's D60 sentence with the one word that is wrong for a Signature buyer turned into a slot; no new product word is typed.",
+  "from": "PFP_LOCK_COPY.banner.addOn",
+  "d60Text": "{feature} is an add-on to your Rates plan.",
+  "slottedWord": "Rates",
+  "slot": "{plan}",
+  "text": "{feature} is an add-on to your {plan} plan.",
+  "planWords": {
+    "source": "PathfinderPro src/lib/setup-guide/client/load-guide.ts:170-174 @ 645ac3c8",
+    "words": ["Rates", "Signature"],
+    "note": "The values the consumer fills {plan} with: the plan words PathfinderPro already shows the same buyer (planLabelFor, the Setup Guide's '<plan> package')."
+  },
+  "note": "K-1848: D60 sentence, plan word slotted (KA ruling; values = shipped planLabelFor words, PathfinderPro @ 645ac3c8). Source KELLY_K1848 cites the D60 mockup (the sentence's own source) under the ruling's id. Never edit by hand."
+}

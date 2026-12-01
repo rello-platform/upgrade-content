@@ -8,6 +8,7 @@ import {
   KELLY_D60,
   KELLY_DEMO,
   KELLY_W14,
+  KELLY_K1848,
   PFP_DEMO_COPY,
   PFP_FEATURES,
   PFP_HOME_COPY,
@@ -77,16 +78,18 @@ test("PFP features: exactly the map's 14 locked slugs (§1.3), each with a name 
 
 /** The one PFP string whose Kelly source is the 261130 walk (W14, v0.17.0), not the D60 mockup. */
 const W14_KEY = "PFP_LOCK_COPY.buttons.startCheckYourRateTrial";
+/** The D60 add-on sentence with its plan word slotted (K-1848, v0.18.0): kelly-sourced to D60 under the ruling's id. */
+const K1848_KEY = "PFP_LOCK_COPY.banner.addOnToPlan";
 
 test("every PFP string has exactly one source, shipped or kelly; every kelly source is D60's, but the one W14 button", () => {
   const texts = pfpTexts();
-  // 14 names + 14 values + 19 lock-UI (v0.13.0 adds 1, v0.17.0 adds 1) + 19 Get set up (v0.11.0) + 14 Home (v0.12.0)
-  assert.equal(texts.length, 80);
+  // 14 names + 14 values + 20 lock-UI (v0.13.0, v0.17.0 and v0.18.0 add 1 each) + 19 Get set up (v0.11.0) + 14 Home (v0.12.0)
+  assert.equal(texts.length, 81);
   for (const { key, value } of texts) {
     assert.ok(value.text.trim().length > 0, `${key}: empty`);
     const form = sourceForm(value.source);
     assert.ok(form !== null, `${key}: no valid source ("${value.source}")`);
-    if (form === "kelly") assert.equal(value.source, key === W14_KEY ? KELLY_W14 : KELLY_D60, key);
+    if (form === "kelly") assert.equal(value.source, key === W14_KEY ? KELLY_W14 : key === K1848_KEY ? KELLY_K1848 : KELLY_D60, key);
     else assert.match(value.source, /^PathfinderPro /, `${key}: a shipped PFP string is sourced to PathfinderPro`);
   }
   // Which strings are shipped: the ten names MAP §1.4 lists. Everything else is Kelly's.
@@ -127,10 +130,11 @@ test("byte-equal to the frozen copy of the approved strings: every kelly string,
   assert.equal(KELLY_D60, `kelly: D60 · ${FROZEN.mockup.replace(/^RELLO TO BE BUILT\//, "")} · sha256 ${FROZEN.sha256.slice(0, 16)}`);
   const kelly = pfpTexts().filter(({ value }) => sourceForm(value.source) === "kelly" && value.source === KELLY_D60);
   assert.deepEqual(kelly.map((k) => k.key).sort(), FROZEN.strings.map((s) => s.key).sort());
-  // The only Kelly string outside D60 is the W14 button, tested against its own frozen copy below.
+  // The only Kelly strings not sourced to D60 itself: the W14 button and the K-1848 slotted sentence, each tested
+  // against its own frozen copy below.
   assert.deepEqual(
     pfpTexts().filter(({ value }) => sourceForm(value.source) === "kelly" && value.source !== KELLY_D60).map((k) => k.key),
-    [W14_KEY],
+    [W14_KEY, K1848_KEY].sort(),
   );
   const byKey = new Map(FROZEN.strings.map((s) => [s.key, s]));
   for (const { key, value } of kelly) {
@@ -168,11 +172,12 @@ test("byte-equal to the approved mockup itself, read at the pinned hash (skipped
   }
 });
 
-test("templates hold only {feature}, and filling it leaves no brace", () => {
+test("templates hold only {feature} (K-1848's one key also {plan}, once), and filling them leaves no brace", () => {
   for (const { key, value } of pfpTexts()) {
     const holes = value.text.match(/\{[^}]*\}/g) ?? [];
-    for (const h of holes) assert.equal(h, "{feature}", key);
-    const filled = value.text.replaceAll("{feature}", PFP_FEATURES["rate-widget"].name.text);
+    for (const h of holes) assert.ok(h === "{feature}" || (key === K1848_KEY && h === "{plan}"), `${key}: ${h}`);
+    if (key === K1848_KEY) assert.equal(holes.filter((h) => h === "{plan}").length, 1, key);
+    const filled = value.text.replaceAll("{feature}", PFP_FEATURES["rate-widget"].name.text).replaceAll("{plan}", "Rates");
     assert.doesNotMatch(filled, /[{}]/, key);
   }
   assert.equal(PFP_LOCK_COPY.banner.full.text.replace("{feature}", PFP_FEATURES.events.name.text), "Events is part of Full PathfinderPro.");
@@ -476,4 +481,54 @@ test("W14: Kelly's words and the button line each occur once in the walk doc (sk
   assert.equal(text.split(FROZEN_W14.kellySaid).length - 1, 1, "Kelly's words occur exactly once");
   assert.equal(text.split(FROZEN_W14.snippet).length - 1, 1, "the button line occurs exactly once");
   if (hash !== FROZEN_W14.sha256) t.diagnostic(`doc changed since the pin (${hash.slice(0, 16)}); both lines are unchanged`);
+});
+
+/**
+ * K-1848 (PFP GATEWAY KA 1147, on a4-1148A; walk W15) — a KA ruling, not Kelly's words: the add-on banner names the
+ * buyer's own plan. The text is D60's addOn sentence with its one plan word ("Rates", wrong for a Signature buyer) turned
+ * into {plan}; nothing else changes. Its source cites the D60 mockup under the ruling's id. The consumer fills {plan}
+ * with the plan words PathfinderPro already shows the same buyer (frozen with their shipped source).
+ */
+interface FrozenK1848 {
+  from: string;
+  d60Text: string;
+  slottedWord: string;
+  slot: string;
+  text: string;
+  planWords: { source: string; words: string[] };
+}
+const FROZEN_K1848 = JSON.parse(
+  readFileSync(new URL("../test-fixtures/pfp-k1848-plan-slot.json", import.meta.url), "utf8"),
+) as FrozenK1848;
+
+test("K-1848: banner.addOnToPlan is D60's addOn sentence with only its plan word slotted, kelly-sourced to D60 under K-1848", () => {
+  const s = PFP_LOCK_COPY.banner.addOnToPlan;
+  assert.equal(s.text, FROZEN_K1848.text);
+  assert.equal(s.source, KELLY_K1848);
+  assert.equal(sourceForm(KELLY_K1848), "kelly");
+  // The cited artefact is D60's own (same path and hash), only the id names the ruling.
+  assert.equal(KELLY_K1848, KELLY_D60.replace(/^kelly: D60 · /, "kelly: K-1848 · "));
+  // The D60 sentence is unchanged and is the frozen one; the slotted word occurs in it exactly once.
+  assert.equal(FROZEN_K1848.from, "PFP_LOCK_COPY.banner.addOn");
+  assert.equal(PFP_LOCK_COPY.banner.addOn.text, FROZEN_K1848.d60Text);
+  assert.equal(PFP_LOCK_COPY.banner.addOn.source, KELLY_D60);
+  assert.equal(FROZEN_K1848.d60Text.split(FROZEN_K1848.slottedWord).length - 1, 1);
+  // So the new text IS the D60 sentence with that one word replaced by the slot, and filling it back gives D60 byte for byte.
+  assert.equal(s.text, FROZEN_K1848.d60Text.replace(FROZEN_K1848.slottedWord, FROZEN_K1848.slot));
+  assert.equal(s.text.replace("{plan}", "Rates"), PFP_LOCK_COPY.banner.addOn.text);
+  // The values come from shipped PathfinderPro, and each fill passes the copy rules.
+  assert.equal(sourceForm(FROZEN_K1848.planWords.source), "shipped");
+  assert.deepEqual(FROZEN_K1848.planWords.words, ["Rates", "Signature"]);
+  for (const w of FROZEN_K1848.planWords.words) {
+    const filled = s.text.replace("{plan}", w).replace("{feature}", PFP_FEATURES["refi-radar"].name.text);
+    assert.deepEqual(refusedCopy(filled), [], filled);
+  }
+  assert.equal(
+    s.text.replace("{plan}", "Signature").replace("{feature}", PFP_FEATURES["refi-radar"].name.text),
+    "Refi Radar is an add-on to your Signature plan.",
+  );
+  // The rule can fail: near forms are not the slotted sentence.
+  for (const wrong of ["{feature} is an add-on to your {plan}.", "{feature} is an add-on to the {plan} plan.", "{feature} is an add-on to your {plan} plan", "{feature} is an add on to your {plan} plan."]) {
+    assert.notEqual(wrong, s.text, wrong);
+  }
 });
