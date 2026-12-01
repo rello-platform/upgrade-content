@@ -1,0 +1,11 @@
+{
+  "decision": "K-1924 / K-1951 (PFP GATEWAY KA 1147): the add-on banner names no plan when the buyer's plan has no word",
+  "ruling": "KA ruling K-1924/K-1951 (PFP GATEWAY KA 1147, 2026-12-01): a lock line never names a plan the buyer doesn't have",
+  "note_ruling": "A KA RULING, NOT KELLY'S WORDS. The sentence is Kelly's D60 sentence with its plan words removed; no word is typed.",
+  "from": "PFP_LOCK_COPY.banner.addOn",
+  "d60Text": "{feature} is an add-on to your Rates plan.",
+  "removed": " to your Rates plan",
+  "text": "{feature} is an add-on.",
+  "where": "PathfinderPro src/lib/gateway/locked-copy.ts bannerLineTemplate: planNameFor(mode) undefined (measured: a gateway-cyr buyer with Check Your Rate off, on /dashboard/locked/check-your-rate; PathfinderPro @ e067cedc)",
+  "note": "Source KELLY_K1951 cites the D60 mockup (the sentence's own source) under the ruling's id, the K-1848 form: the ruling's own sentence above is not a valid source form (sourceForm), so it is recorded here. Never edit by hand."
+}

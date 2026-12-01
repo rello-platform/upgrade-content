@@ -357,9 +357,9 @@ test("pathfinder-pro: displayName and tagline are unchanged from v0.3.0 (tagline
   assert.equal(entry.explainer.title, null);
 });
 
-test("package version is 0.18.0", () => {
+test("package version is 0.19.0", () => {
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string };
-  assert.equal(pkg.version, "0.18.0");
+  assert.equal(pkg.version, "0.19.0");
 });
 
 test("exports: the ESM entry answers the import AND the default condition (a CommonJS loader resolves it)", () => {

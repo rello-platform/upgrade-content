@@ -9,6 +9,7 @@ import {
   KELLY_DEMO,
   KELLY_W14,
   KELLY_K1848,
+  KELLY_K1951,
   PFP_DEMO_COPY,
   PFP_FEATURES,
   PFP_HOME_COPY,
@@ -80,16 +81,18 @@ test("PFP features: exactly the map's 14 locked slugs (§1.3), each with a name 
 const W14_KEY = "PFP_LOCK_COPY.buttons.startCheckYourRateTrial";
 /** The D60 add-on sentence with its plan word slotted (K-1848, v0.18.0): kelly-sourced to D60 under the ruling's id. */
 const K1848_KEY = "PFP_LOCK_COPY.banner.addOnToPlan";
+/** The D60 add-on sentence with its plan words removed (K-1951, v0.19.0): kelly-sourced to D60 under the ruling's id. */
+const K1951_KEY = "PFP_LOCK_COPY.banner.addOnNoPlan";
 
 test("every PFP string has exactly one source, shipped or kelly; every kelly source is D60's, but the one W14 button", () => {
   const texts = pfpTexts();
-  // 14 names + 14 values + 20 lock-UI (v0.13.0, v0.17.0 and v0.18.0 add 1 each) + 19 Get set up (v0.11.0) + 14 Home (v0.12.0)
-  assert.equal(texts.length, 81);
+  // 14 names + 14 values + 21 lock-UI (v0.13.0, v0.17.0, v0.18.0 and v0.19.0 add 1 each) + 19 Get set up (v0.11.0) + 14 Home (v0.12.0)
+  assert.equal(texts.length, 82);
   for (const { key, value } of texts) {
     assert.ok(value.text.trim().length > 0, `${key}: empty`);
     const form = sourceForm(value.source);
     assert.ok(form !== null, `${key}: no valid source ("${value.source}")`);
-    if (form === "kelly") assert.equal(value.source, key === W14_KEY ? KELLY_W14 : key === K1848_KEY ? KELLY_K1848 : KELLY_D60, key);
+    if (form === "kelly") assert.equal(value.source, key === W14_KEY ? KELLY_W14 : key === K1848_KEY ? KELLY_K1848 : key === K1951_KEY ? KELLY_K1951 : KELLY_D60, key);
     else assert.match(value.source, /^PathfinderPro /, `${key}: a shipped PFP string is sourced to PathfinderPro`);
   }
   // Which strings are shipped: the ten names MAP §1.4 lists. Everything else is Kelly's.
@@ -130,11 +133,11 @@ test("byte-equal to the frozen copy of the approved strings: every kelly string,
   assert.equal(KELLY_D60, `kelly: D60 · ${FROZEN.mockup.replace(/^RELLO TO BE BUILT\//, "")} · sha256 ${FROZEN.sha256.slice(0, 16)}`);
   const kelly = pfpTexts().filter(({ value }) => sourceForm(value.source) === "kelly" && value.source === KELLY_D60);
   assert.deepEqual(kelly.map((k) => k.key).sort(), FROZEN.strings.map((s) => s.key).sort());
-  // The only Kelly strings not sourced to D60 itself: the W14 button and the K-1848 slotted sentence, each tested
-  // against its own frozen copy below.
+  // The only Kelly strings not sourced to D60 itself: the W14 button, the K-1848 slotted sentence and the K-1951
+  // plan-less sentence, each tested against its own frozen copy below.
   assert.deepEqual(
-    pfpTexts().filter(({ value }) => sourceForm(value.source) === "kelly" && value.source !== KELLY_D60).map((k) => k.key),
-    [W14_KEY, K1848_KEY].sort(),
+    pfpTexts().filter(({ value }) => sourceForm(value.source) === "kelly" && value.source !== KELLY_D60).map((k) => k.key).sort(),
+    [W14_KEY, K1848_KEY, K1951_KEY].sort(),
   );
   const byKey = new Map(FROZEN.strings.map((s) => [s.key, s]));
   for (const { key, value } of kelly) {
@@ -529,6 +532,57 @@ test("K-1848: banner.addOnToPlan is D60's addOn sentence with only its plan word
   );
   // The rule can fail: near forms are not the slotted sentence.
   for (const wrong of ["{feature} is an add-on to your {plan}.", "{feature} is an add-on to the {plan} plan.", "{feature} is an add-on to your {plan} plan", "{feature} is an add on to your {plan} plan."]) {
+    assert.notEqual(wrong, s.text, wrong);
+  }
+});
+
+/**
+ * K-1951 (PFP GATEWAY KA 1147; rulings K-1924 and K-1951) — a KA ruling, not Kelly's words: a lock line never names a
+ * plan the buyer doesn't have. The text is D60's addOn sentence with its plan words (" to your Rates plan") removed;
+ * nothing is typed. Its source cites the D60 mockup under the ruling's id (the K-1848 form); the ruling's own sentence
+ * is kept word for word in the frozen fixture. PathfinderPro shows it where its plan has no word (a gateway-cyr buyer
+ * with Check Your Rate off, on the Check Your Rate lock page).
+ */
+interface FrozenK1951 {
+  from: string;
+  d60Text: string;
+  removed: string;
+  text: string;
+  ruling: string;
+}
+const FROZEN_K1951 = JSON.parse(
+  readFileSync(new URL("../test-fixtures/pfp-k1951-no-plan.json", import.meta.url), "utf8"),
+) as FrozenK1951;
+
+test("K-1951: banner.addOnNoPlan is D60's addOn sentence with its plan words removed, kelly-sourced to D60 under K-1951", () => {
+  const s = PFP_LOCK_COPY.banner.addOnNoPlan;
+  assert.equal(s.text, FROZEN_K1951.text);
+  assert.equal(s.source, KELLY_K1951);
+  assert.equal(sourceForm(KELLY_K1951), "kelly");
+  // The cited artefact is D60's own (same path and hash); only the id names the ruling.
+  assert.equal(KELLY_K1951, KELLY_D60.replace(/^kelly: D60 · /, "kelly: K-1951 · "));
+  // The ruling is recorded word for word.
+  assert.equal(
+    FROZEN_K1951.ruling,
+    "KA ruling K-1924/K-1951 (PFP GATEWAY KA 1147, 2026-12-01): a lock line never names a plan the buyer doesn't have",
+  );
+  // The D60 sentence is unchanged and is the frozen one; the removed words occur in it exactly once.
+  assert.equal(FROZEN_K1951.from, "PFP_LOCK_COPY.banner.addOn");
+  assert.equal(PFP_LOCK_COPY.banner.addOn.text, FROZEN_K1951.d60Text);
+  assert.equal(PFP_LOCK_COPY.banner.addOn.source, KELLY_D60);
+  assert.equal(FROZEN_K1951.d60Text.split(FROZEN_K1951.removed).length - 1, 1);
+  // So the new text IS the D60 sentence with those words taken out, and nothing else changed.
+  assert.equal(s.text, FROZEN_K1951.d60Text.replace(FROZEN_K1951.removed, ""));
+  // It names no plan, holds only {feature}, and passes the copy rules once filled.
+  assert.doesNotMatch(s.text, /\bplan\b|Rates|Signature|\{plan\}/i);
+  assert.deepEqual(s.text.match(/\{[^}]*\}/g), ["{feature}"]);
+  const filled = s.text.replace("{feature}", PFP_FEATURES["check-your-rate"].name.text);
+  assert.equal(filled, "Check Your Rate is an add-on.");
+  assert.deepEqual(refusedCopy(filled), [], filled);
+  // The neighbours are untouched.
+  assert.equal(PFP_LOCK_COPY.banner.addOnToPlan.text, "{feature} is an add-on to your {plan} plan.");
+  // The rule can fail: near forms are not the plan-less sentence.
+  for (const wrong of ["{feature} is an add-on", "{feature} is an add on.", "{feature} is an add-on to your plan.", "{feature} is an add-on to your Rates plan."]) {
     assert.notEqual(wrong, s.text, wrong);
   }
 });

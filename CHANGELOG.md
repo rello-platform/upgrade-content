@@ -2,6 +2,12 @@
 
 Earlier versions (v0.1.0 to v0.9.0) are described in the README's "Known nulls and choices" section and in each tag's commit.
 
+## v0.19.0 (additive minor: an add-on banner that names no plan)
+
+- **`PFP_LOCK_COPY.banner.addOnNoPlan`**, "{feature} is an add-on.": D60's `banner.addOn` with its plan words (" to your Rates plan") removed, for a buyer whose plan has no word (PathfinderPro's gateway-cyr: Check Your Rate off, on its lock page). **KA ruling K-1924/K-1951, not Kelly's words**: a lock line never names a plan the buyer doesn't have.
+- Source `KELLY_K1951` (new export): the D60 mockup's own path and hash under the ruling's id, the K-1848 form. The ruling's sentence is not a valid source form, so it is recorded word for word in the frozen copy `test-fixtures/pfp-k1951-no-plan.json`.
+- `banner.addOn` and `banner.addOnToPlan` are unchanged. The test proves the new text is the D60 sentence with exactly those words removed, names no plan, and passes the copy rules. The consumer test checks the key and `KELLY_K1951` in the installed tarball. Not tagged here: the tag is the KA's.
+
 ## v0.18.0 (additive minor: the add-on banner names the buyer's plan)
 
 - **`PFP_LOCK_COPY.banner.addOnToPlan`**, "{feature} is an add-on to your {plan} plan.": D60's `banner.addOn` with its one plan word ("Rates", wrong for a Signature buyer) turned into a `{plan}` slot (PFP GATEWAY walk W15; **KA ruling K-1848, not Kelly's words**). The consumer fills `{plan}` with the plan words PathfinderPro already shows the same buyer (`planLabelFor`: "Rates" / "Signature"); filled with "Rates" it is `addOn` byte for byte.
